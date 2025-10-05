@@ -1,0 +1,170 @@
+/*
+ * This file contains the complete global styling for the futuristic "Deep Space Command" theme.
+ * It includes a new color palette, custom scrollbars, and futuristic UI element effects.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 84% 4%; /* Deep space blue */
+    --foreground: 210 40% 98%; /* Light grey/white */
+
+    --card: 222 84% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 4%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 95% 50%; /* Bright cyan */
+    --primary-foreground: 222 84% 4%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 220 15% 61%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 190 95% 50%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 190 95% 50%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+/* Futuristic Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--accent));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Futuristic Glow Effect on Buttons */
+.glow-on-hover {
+    @apply relative z-10;
+    transition: all 0.3s ease;
+}
+.glow-on-hover:before {
+    content: '';
+    background: linear-gradient(45deg, #00ffff, #00aaff, #0055ff, #00aaff, #00ffff);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+    border-radius: inherit;
+}
+.glow-on-hover:hover:before {
+    opacity: 1;
+}
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+/* Scanlines/Vignette Overlay for 3D View */
+.vignette-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    box-shadow: inset 0px 0px 150px 20px rgba(0,0,0,0.7);
+    z-index: 10;
+}
+
+/* Label styles for 3D objects */
+.celestial-label {
+  color: #a0e9ff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 4px 10px;
+  background: rgba(0, 25, 40, 0.7);
+  border-radius: 99px;
+  font-size: 14px;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(0, 150, 255, 0.3);
+  text-shadow: 0 0 5px rgba(0, 150, 255, 0.7);
+}
+
+/* Search UI styles */
+.search-overlay {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: 100%;
+  max-width: 550px;
+  transition: all 0.3s ease-in-out;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-results {
+  background: rgba(10, 20, 35, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 150, 255, 0.3);
+  border-radius: 8px;
+  margin-top: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.search-result-item {
+  padding: 12px 18px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 150, 255, 0.15);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-result-item:hover {
+  background-color: rgba(0, 150, 255, 0.15);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}

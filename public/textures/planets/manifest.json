@@ -1,0 +1,86 @@
+{
+  "sources": "NASA/planetary equirectangular textures where available",
+  "notes": "This manifest lists filenames (target) and source URLs. Run the provided PowerShell script to download assets into this folder.",
+  "assets": [
+    {
+      "id": "sun",
+      "file": "sun.jpg",
+      "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74192/sun_1024.jpg",
+      "credits": "NASA/GSFC"
+    },
+    {
+      "id": "mercury",
+      "file": "mercury.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_mercury.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "venus",
+      "file": "venus.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "earth",
+      "file": "earth.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "mars",
+      "file": "mars.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "jupiter",
+      "file": "jupiter.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "saturn",
+      "file": "saturn.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "saturn_ring",
+      "file": "saturn_ring.png",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "uranus",
+      "file": "uranus.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "neptune",
+      "file": "neptune.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    },
+    {
+      "id": "moon",
+      "file": "moon.jpg",
+      "source": "https://www.solarsystemscope.com/textures/download/2k_moon.jpg",
+      "credits": "SolarSystemScope (mirror)"
+    }
+  ]
+,
+  "note2": "This file also lists expected target names (bodies) used by the loader code in src/lib/solarData.ts",
+  "bodies": {
+    "sun": { "color": "sun.jpg" },
+    "mercury": { "color": "mercury.jpg" },
+    "venus": { "color": "venus.jpg" },
+    "earth": { "color": "earth.jpg", "normal": "earth_normal.jpg", "clouds": "earth_clouds.png" },
+    "mars": { "color": "mars.jpg" },
+    "jupiter": { "color": "jupiter.jpg" },
+    "saturn": { "color": "saturn.jpg", "rings": "saturn_ring.png" },
+    "uranus": { "color": "uranus.jpg" },
+    "neptune": { "color": "neptune.jpg" },
+    "moon": { "color": "moon.jpg" }
+  }
+}
